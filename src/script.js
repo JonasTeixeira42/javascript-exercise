@@ -16,9 +16,7 @@ async function fetchData(url) {
 
     return data;
   } catch (error) {
-    console.error(error);
     addToast(error.message);
-    return { error: true, message: " error.message" };
   }
 }
 
