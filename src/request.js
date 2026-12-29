@@ -1,6 +1,12 @@
 const request = (url, options = {}) =>
   fetch(url, options)
-    .then((response) => response.json())
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      return response.json();
+    })
     .catch((error) => ({ error: true, message: error.message }));
 
 const createRequest = (method) => (url, data) =>
@@ -12,6 +18,4 @@ const createRequest = (method) => (url, data) =>
     body: JSON.stringify(data),
   });
 
-const get = (url) => request(url);
-
-const post = createRequest("POST");
+export const get = (url) => request(url);

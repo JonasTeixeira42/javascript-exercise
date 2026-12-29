@@ -1,3 +1,5 @@
+import { get } from "./request.js";
+
 let sortOrder = 1;
 let users = [];
 const myUrl = "https://jsonplaceholder.typicode.com/users";
@@ -6,8 +8,6 @@ const myUrl = "https://jsonplaceholder.typicode.com/users";
 async function fetchData(url) {
   // write your code here
   const response = await get(url);
-
-  console.log("Fetched data:", response);
 
   if (response.error) {
     console.error("Error fetching data:", response.message);
@@ -21,7 +21,7 @@ async function fetchData(url) {
 // users is the array of users and order can be 1 or -1, which means order ascending or descending respectively
 function sortUsers(users, order) {
   // write your code here
-  return users.sort((a, b) => {
+  return users.slice().sort((a, b) => {
     if (order === 1) {
       return a.name.localeCompare(b.name);
     }
