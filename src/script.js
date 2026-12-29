@@ -1,21 +1,35 @@
-import { get } from "./request.js";
-
 let sortOrder = 1;
 let users = [];
+const toast = document.querySelector('[data-js="toast"]');
 const myUrl = "https://jsonplaceholder.typicode.com/users";
 
 //complete the fetchData function
 async function fetchData(url) {
-  // write your code here
-  const response = await get(url);
+  try {
+    const response = await fetch(url);
 
-  if (response.error) {
-    console.error("Error fetching data:", response.message);
-    return [];
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error(error);
+    addToast(error.message);
+    return { error: true, message: " error.message" };
   }
-
-  return response;
 }
+
+const addToast = (message) => {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+};
 
 //complete the sortUsers function
 // users is the array of users and order can be 1 or -1, which means order ascending or descending respectively
