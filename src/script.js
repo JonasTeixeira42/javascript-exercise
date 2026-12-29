@@ -70,11 +70,12 @@ async function initializeApp() {
   // when a visitor click the sortBtn element, the users should be ordered ascending in the first click, and descending in the second click
   sortBtn.addEventListener("click", () => {
     // write your code here
-    const sortedUsers = sortUsers(users, sortOrder);
-
+    users = sortUsers(users, sortOrder);
     sortOrder = sortOrder * -1;
 
-    displayData(tbody, sortedUsers);
+    const filteredUsers = filterUsersByName(users, nameFilter.value);
+
+    displayData(tbody, filteredUsers);
   });
 
   // when a visitor fill the name in the nameFilter element, the table should only show users asociated to this name
